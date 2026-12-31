@@ -1,0 +1,334 @@
+@model DashboardViewModel
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Recruiter Dashboard";
+}
+
+<!-- Phase 1 Info Banner -->
+<div class="phase-banner mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="d-flex align-items-start gap-3">
+        <div class="banner-icon"><i class="bi bi-rocket-takeoff"></i></div>
+        <div>
+            <div class="fw-semibold text-dark">Phase 1: Project Planning &amp; Initial Setup</div>
+            <div class="small text-muted">Displaying in-memory sample metrics and candidates. SQL Server, EF Core persistence, and authentication arrive in Phase 2.</div>
+        </div>
+    </div>
+    <a class="btn btn-outline-primary btn-sm flex-shrink-0" asp-controller="Architecture" asp-action="Index">
+        View Architecture &amp; DB
+    </a>
+</div>
+
+<!-- KPI Metric Row -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-label">Total Applicants</span>
+                <span class="kpi-icon icon-indigo"><i class="bi bi-people-fill"></i></span>
+            </div>
+            <div class="kpi-value">@Model.TotalApplicants</div>
+            <div class="kpi-trend text-success"><i class="bi bi-arrow-up-right me-1"></i>+18% sample growth</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-label">Active Job Postings</span>
+                <span class="kpi-icon icon-teal"><i class="bi bi-briefcase-fill"></i></span>
+            </div>
+            <div class="kpi-value">@Model.ActiveJobs</div>
+            <div class="kpi-trend text-muted"><i class="bi bi-dot"></i>1 draft requisition</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-label">Shortlisted</span>
+                <span class="kpi-icon icon-emerald"><i class="bi bi-patch-check-fill"></i></span>
+            </div>
+            <div class="kpi-value">@Model.ShortlistedCandidates</div>
+            <div class="kpi-trend text-success"><i class="bi bi-arrow-up-right me-1"></i>Top ranked fits</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="kpi-label">Avg. AI Match Score</span>
+                <span class="kpi-icon icon-violet"><i class="bi bi-stars"></i></span>
+            </div>
+            <div class="kpi-value">@Model.AverageMatchScore<span class="fs-5 text-muted">%</span></div>
+            <div class="kpi-trend text-primary"><i class="bi bi-cpu me-1"></i>AI engine in Phase 4</div>
+        </div>
+    </div>
+</div>
+
+<!-- Pipeline & Active Jobs Row -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        <div class="surface-card h-100">
+            <div class="card-head d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="h6 fw-bold mb-0">Candidate Screening Pipeline</h2>
+                    <p class="small text-muted mb-0">Applicant progression across recruitment stages</p>
+                </div>
+                <span class="badge bg-light text-muted border small">Sample Funnel</span>
+            </div>
+            <div class="card-body-pad">
+                @foreach (var stage in Model.PipelineStages)
+                {
+                    <div class="pipeline-row mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small fw-medium text-dark">@stage.Label</span>
+                            <span class="small fw-semibold text-dark">@stage.Count <span class="text-muted fw-normal">(@stage.Percentage%)</span></span>
+                        </div>
+                        <div class="progress pipeline-progress" role="progressbar" aria-label="@stage.Label" aria-valuenow="@stage.Percentage" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar @stage.ColorClass" style="width: @stage.Percentage%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="surface-card h-100">
+            <div class="card-head d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="h6 fw-bold mb-0">Active Open Positions</h2>
+                    <p class="small text-muted mb-0">Top requisitions receiving applications</p>
+                </div>
+                <a class="small fw-medium text-decoration-none" asp-controller="Jobs" asp-action="Index">View all <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="card-body-pad p-0">
+                <ul class="list-group list-group-flush">
+                    @foreach (var job in Model.ActiveJobList)
+                    {
+                        <li class="list-group-item px-4 py-3 border-bottom d-flex justify-content-between align-items-center gap-2">
+                            <div class="min-w-0">
+                                <div class="fw-semibold text-dark text-truncate small">@job.Title</div>
+                                <div class="text-muted" style="font-size: 0.78rem;">@job.Department &middot; @job.WorkMode &middot; @job.Location</div>
+                            </div>
+                            <div class="text-end flex-shrink-0">
+                                <div class="fw-bold text-dark small">@job.ApplicantCount</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">applicants</div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ranked Candidates Table -->
+<div class="surface-card mb-4">
+    <div class="card-head d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+        <div>
+            <h2 class="h6 fw-bold mb-0">Recent Applications &amp; AI Match Ranking</h2>
+            <p class="small text-muted mb-0">Filter by keyword, role, or status. Click <strong>Inspect</strong> for sample screening details.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <div class="input-group input-group-sm" style="width: 210px;">
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <input type="search" id="candidateSearch" class="form-control border-start-0 shadow-none" placeholder="Search candidate or skill..." aria-label="Search candidates" />
+            </div>
+            <select id="statusFilter" class="form-select form-select-sm shadow-none" style="width: 145px;" aria-label="Filter by status">
+                <option value="">All Statuses</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview">Interview</option>
+                <option value="In Review">In Review</option>
+                <option value="New">New</option>
+            </select>
+            <select id="roleFilter" class="form-select form-select-sm shadow-none" style="width: 195px;" aria-label="Filter by role">
+                <option value="">All Roles</option>
+                @foreach (var job in Model.ActiveJobList)
+                {
+                    <option value="@job.Title">@job.Title</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 ats-table" id="candidatesTable">
+            <thead>
+                <tr>
+                    <th class="ps-4">Candidate</th>
+                    <th>Applied Role</th>
+                    <th>Matched Skills</th>
+                    <th>AI Match Score</th>
+                    <th>Status</th>
+                    <th>Applied</th>
+                    <th class="text-end pe-4">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.RecentCandidates)
+                {
+                    var scoreClass = c.MatchScore >= 85 ? "score-high" : (c.MatchScore >= 75 ? "score-mid" : "score-low");
+                    var statusClass = c.Status switch
+                    {
+                        "Shortlisted" => "status-shortlisted",
+                        "Interview" => "status-interview",
+                        "In Review" => "status-review",
+                        _ => "status-new"
+                    };
+                    var searchBlob = $"{c.FullName} {c.AppliedRole} {string.Join(" ", c.MatchedSkills)} {c.Location}".ToLowerInvariant();
+                    <tr data-search="@searchBlob" data-status="@c.Status" data-role="@c.AppliedRole">
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="avatar-circle" style="background:@c.AvatarColor;">@c.Initials</span>
+                                <div>
+                                    <div class="fw-semibold text-dark small">@c.FullName</div>
+                                    <div class="text-muted" style="font-size:0.75rem;">@c.ExperienceYears yrs &middot; @c.Location</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="small text-dark fw-medium">@c.AppliedRole</div>
+                            <div class="text-muted" style="font-size:0.74rem;">@c.Education</div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                @foreach (var skill in c.MatchedSkills.Take(3))
+                                {
+                                    <span class="skill-chip skill-matched">@skill</span>
+                                }
+                                @if (c.MatchedSkills.Count > 3)
+                                {
+                                    <span class="skill-chip bg-light text-muted">+@(c.MatchedSkills.Count - 3)</span>
+                                }
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2" style="min-width: 110px;">
+                                <div class="progress flex-grow-1 score-bar" role="progressbar" aria-label="Match score" aria-valuenow="@c.MatchScore" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar @scoreClass" style="width: @c.MatchScore%"></div>
+                                </div>
+                                <span class="small fw-bold text-dark" style="width: 34px;">@c.MatchScore%</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge status-badge @statusClass">@c.Status</span>
+                        </td>
+                        <td class="small text-muted">@c.AppliedDate.ToString("dd MMM")</td>
+                        <td class="text-end pe-4">
+                            <button type="button"
+                                    class="btn btn-outline-primary btn-sm px-3 js-inspect-candidate"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#candidateDetailModal"
+                                    data-name="@c.FullName"
+                                    data-initials="@c.Initials"
+                                    data-color="@c.AvatarColor"
+                                    data-role="@c.AppliedRole"
+                                    data-email="@c.Email"
+                                    data-location="@c.Location"
+                                    data-experience="@c.ExperienceYears years"
+                                    data-education="@c.Education"
+                                    data-score="@c.MatchScore"
+                                    data-status="@c.Status"
+                                    data-resume="@c.ResumeFileName"
+                                    data-summary="@c.ScreeningSummary"
+                                    data-matched="@string.Join("|", c.MatchedSkills)"
+                                    data-missing="@string.Join("|", c.MissingSkills)">
+                                Inspect
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div id="emptyFilterState" class="text-center py-4 d-none">
+        <i class="bi bi-search text-muted fs-4 d-block mb-2"></i>
+        <div class="small text-muted">No sample candidates match the selected filters.</div>
+    </div>
+</div>
+
+<!-- Compact Phase Progress Strip -->
+<div class="surface-card">
+    <div class="card-head d-flex justify-content-between align-items-center">
+        <h2 class="h6 fw-bold mb-0">Delivery Progress (Phases 1–6)</h2>
+        <a class="small fw-medium text-decoration-none" asp-controller="Architecture" asp-action="Index" asp-fragment="roadmap">Full timeline <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="card-body-pad">
+        <div class="row g-2">
+            @foreach (var p in Model.RoadmapPhases)
+            {
+                var active = p.Number == 1;
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="mini-phase-tile @(active ? "active" : "")">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold" style="font-size:0.72rem;">P@p.Number</span>
+                            <i class="bi @(active ? "bi-play-circle-fill text-primary" : "bi-circle text-muted")" style="font-size:0.75rem;"></i>
+                        </div>
+                        <div class="fw-medium text-dark text-truncate" style="font-size:0.78rem;" title="@p.Title">@p.Title</div>
+                        <div class="text-muted" style="font-size:0.68rem;">@p.Duration</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Candidate Detail Modal -->
+<div class="modal fade" id="candidateDetailModal" tabindex="-1" aria-labelledby="modalCandidateName" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-bottom">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="avatar-circle avatar-lg" id="modalCandidateAvatar">AS</span>
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0" id="modalCandidateName">Candidate Name</h5>
+                        <div class="small text-muted" id="modalCandidateRole">Role</div>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="detail-stat-box">
+                            <div class="tiny-label">AI Match Score</div>
+                            <div class="fs-3 fw-bold text-primary" id="modalCandidateScore">90%</div>
+                            <span class="badge status-badge status-shortlisted" id="modalCandidateStatus">Shortlisted</span>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="detail-stat-box h-100">
+                            <div class="tiny-label mb-1">Profile Snapshot</div>
+                            <div class="row g-2 small">
+                                <div class="col-sm-6"><i class="bi bi-envelope text-muted me-2"></i><span id="modalCandidateEmail"></span></div>
+                                <div class="col-sm-6"><i class="bi bi-geo-alt text-muted me-2"></i><span id="modalCandidateLocation"></span></div>
+                                <div class="col-sm-6"><i class="bi bi-briefcase text-muted me-2"></i><span id="modalCandidateExperience"></span></div>
+                                <div class="col-sm-6"><i class="bi bi-mortarboard text-muted me-2"></i><span id="modalCandidateEducation"></span></div>
+                                <div class="col-12"><i class="bi bi-file-earmark-text text-muted me-2"></i><span id="modalCandidateResume"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-summary mb-4">
+                    <div class="small fw-semibold text-primary mb-1"><i class="bi bi-stars me-1"></i>Sample AI Screening Summary</div>
+                    <p class="small text-secondary mb-0" id="modalCandidateSummary"></p>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="tiny-label mb-2">Matched Skills</div>
+                        <div class="d-flex flex-wrap gap-1" id="modalMatchedSkills"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="tiny-label mb-2">Missing / Gap Skills</div>
+                        <div class="d-flex flex-wrap gap-1" id="modalMissingSkills"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top bg-light-subtle">
+                <span class="small text-muted me-auto"><i class="bi bi-info-circle me-1"></i>Phase 1 sample preview &mdash; live AI scoring arrives in Phase 4.</span>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

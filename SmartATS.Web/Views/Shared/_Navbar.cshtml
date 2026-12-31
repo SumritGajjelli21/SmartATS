@@ -1,0 +1,47 @@
+@{
+    var activeNav = ViewData["ActiveNav"]?.ToString() ?? string.Empty;
+}
+<header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light py-2" aria-label="Primary Navigation">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <img src="~/images/logo-mark.svg" alt="" width="32" height="32" class="brand-logo" />
+                <span class="brand-wordmark">Smart<span class="text-primary">ATS</span></span>
+                <span class="badge phase-chip d-none d-sm-inline-flex">Phase 1</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link @(activeNav == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(activeNav == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(activeNav == "Jobs" ? "active" : "")" asp-controller="Jobs" asp-action="Index">Jobs</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(activeNav == "Candidates" ? "active" : "")" asp-controller="Candidates" asp-action="Index">Candidates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @(activeNav == "Architecture" ? "active" : "")" asp-controller="Architecture" asp-action="Index">Architecture &amp; DB</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 pt-2 pt-lg-0">
+                    <a class="btn btn-outline-secondary btn-sm px-3" asp-controller="Account" asp-action="Login">
+                        Sign In
+                    </a>
+                    <a class="btn btn-primary btn-sm px-3" asp-controller="Dashboard" asp-action="Index">
+                        <i class="bi bi-grid-1x2-fill me-1"></i>Recruiter Hub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

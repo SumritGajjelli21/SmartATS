@@ -1,0 +1,58 @@
+<footer class="site-footer mt-auto">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo-mark.svg" alt="" width="28" height="28" />
+                    <span class="brand-wordmark fs-5">Smart<span class="text-primary">ATS</span></span>
+                </a>
+                <p class="text-muted small mb-3">
+                    AI-Powered Resume Screening &amp; Applicant Tracking System built with ASP.NET Core MVC, C#, SQL Server, Entity Framework Core, and Bootstrap 5.
+                </p>
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary-subtle text-primary small fw-medium">
+                    <span class="status-dot"></span>
+                    Phase 1: Planning &amp; Initial Setup
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2 offset-lg-1">
+                <h6 class="footer-heading">Platform</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="Dashboard" asp-action="Index">Recruiter Dashboard</a></li>
+                    <li><a asp-controller="Jobs" asp-action="Index">Job Postings</a></li>
+                    <li><a asp-controller="Candidates" asp-action="Index">Candidates</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6 class="footer-heading">Documentation</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a asp-controller="Architecture" asp-action="Index">System Architecture</a></li>
+                    <li><a asp-controller="Architecture" asp-action="Index" asp-fragment="database-design">Database Schema</a></li>
+                    <li><a asp-controller="Architecture" asp-action="Index" asp-fragment="roadmap">Development Phases</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3">
+                <h6 class="footer-heading">Planned Stack</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="stack-pill">ASP.NET Core MVC</span>
+                    <span class="stack-pill">C# / .NET 8</span>
+                    <span class="stack-pill">SQL Server</span>
+                    <span class="stack-pill">EF Core</span>
+                    <span class="stack-pill">Bootstrap 5</span>
+                    <span class="stack-pill">AI Screening</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4 border-secondary-subtle" />
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-muted">
+            <span>&copy; 2026 SmartATS Project &mdash; Phase 1 Deliverable</span>
+            <span>Uses in-memory sample data until Phase 2 (SQL Server &amp; EF Core)</span>
+        </div>
+    </div>
+</footer>

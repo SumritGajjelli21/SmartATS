@@ -1,0 +1,277 @@
+@model IReadOnlyList<DevelopmentPhase>
+@{
+    ViewData["Title"] = "SmartATS — AI-Powered Resume Screening & Applicant Tracking";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="d-inline-flex align-items-center gap-2 hero-eyebrow mb-3">
+                    <span class="status-dot"></span>
+                    <span>Phase 1 Live &middot; Initial Setup &amp; UI Architecture</span>
+                </div>
+                <h1 class="hero-title mb-3">
+                    Hire smarter with <span class="text-gradient">AI-powered</span> resume screening
+                </h1>
+                <p class="hero-subtitle mb-4">
+                    SmartATS streamlines recruitment by parsing resumes, matching candidate skills against job requirements, calculating transparent match scores, and ranking applicants in one clean ASP.NET Core MVC workspace.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a class="btn btn-primary btn-lg px-4" asp-controller="Dashboard" asp-action="Index">
+                        <i class="bi bi-speedometer2 me-2"></i>Open Recruiter Dashboard
+                    </a>
+                    <a class="btn btn-outline-secondary btn-lg px-4" asp-controller="Architecture" asp-action="Index">
+                        <i class="bi bi-diagram-3 me-2"></i>Architecture &amp; DB Design
+                    </a>
+                </div>
+
+                <div class="d-flex flex-wrap gap-4 pt-2 hero-meta">
+                    <div>
+                        <div class="fw-bold text-dark fs-5">6 Phases</div>
+                        <div class="small text-muted">Dec 24 – Jan 31 roadmap</div>
+                    </div>
+                    <div class="vr d-none d-sm-block"></div>
+                    <div>
+                        <div class="fw-bold text-dark fs-5">PDF &amp; DOCX</div>
+                        <div class="small text-muted">Resume parsing (Phase 3)</div>
+                    </div>
+                    <div class="vr d-none d-sm-block"></div>
+                    <div>
+                        <div class="fw-bold text-dark fs-5">SQL Server</div>
+                        <div class="small text-muted">EF Core schema ready</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="hero-preview-card">
+                    <div class="preview-header d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="window-dot bg-danger-subtle"></span>
+                            <span class="window-dot bg-warning-subtle"></span>
+                            <span class="window-dot bg-success-subtle"></span>
+                            <span class="small text-muted ms-2 fw-medium">AI Screening Preview &middot; Sample Data</span>
+                        </div>
+                        <span class="badge ai-badge"><i class="bi bi-stars me-1"></i>Match Engine</span>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="avatar-circle avatar-lg" style="background:#4f46e5;">AS</span>
+                                <div>
+                                    <div class="fw-bold text-dark">Aarav Sharma</div>
+                                    <div class="small text-muted">ASP.NET Core MVC Developer &middot; 4 yrs</div>
+                                </div>
+                            </div>
+                            <div class="score-ring score-high" style="--score: 94;" aria-label="94 percent match score">
+                                <span>94%</span>
+                            </div>
+                        </div>
+
+                        <div class="preview-summary mb-3">
+                            <div class="small fw-semibold text-primary mb-1">
+                                <i class="bi bi-sparkles me-1"></i>Sample AI Screening Summary
+                            </div>
+                            <p class="small text-secondary mb-0">
+                                Strong backend .NET profile with production EF Core migrations, SQL Server indexing experience, and responsive MVC dashboards.
+                            </p>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="tiny-label mb-2">Matched Skills</div>
+                            <div class="d-flex flex-wrap gap-1">
+                                <span class="skill-chip skill-matched"><i class="bi bi-check2 me-1"></i>C#</span>
+                                <span class="skill-chip skill-matched"><i class="bi bi-check2 me-1"></i>ASP.NET Core</span>
+                                <span class="skill-chip skill-matched"><i class="bi bi-check2 me-1"></i>EF Core</span>
+                                <span class="skill-chip skill-matched"><i class="bi bi-check2 me-1"></i>SQL Server</span>
+                                <span class="skill-chip skill-matched"><i class="bi bi-check2 me-1"></i>Bootstrap</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="tiny-label mb-2">Skill Gap Detected</div>
+                            <div class="d-flex flex-wrap gap-1">
+                                <span class="skill-chip skill-missing"><i class="bi bi-dash-circle me-1"></i>REST APIs</span>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-3 mt-3 d-flex align-items-center justify-content-between small">
+                            <span class="text-muted"><i class="bi bi-file-earmark-pdf text-danger me-1"></i>Aarav_Sharma_DotNet_Resume.pdf</span>
+                            <span class="badge status-badge status-shortlisted">Shortlisted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Capabilities Grid -->
+<section class="py-5 section-muted">
+    <div class="container py-3">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+            <span class="section-tag">Core Modules</span>
+            <h2 class="section-title mt-2">Everything needed for modern applicant tracking</h2>
+            <p class="text-muted mb-0">Designed around a clean 6-phase delivery plan from initial MVC foundation through AI-assisted screening and reporting.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-indigo"><i class="bi bi-file-earmark-text"></i></div>
+                    <h3 class="h5 fw-bold mt-3 mb-2">Resume Upload &amp; Parsing</h3>
+                    <p class="text-muted small mb-2">Accepts PDF and DOCX resumes with server-side validation, extracts candidate details, education, experience, and technical skills.</p>
+                    <span class="badge bg-light text-muted border small">Planned &middot; Phase 3</span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-violet"><i class="bi bi-stars"></i></div>
+                    <h3 class="h5 fw-bold mt-3 mb-2">AI Skill Matching &amp; Scoring</h3>
+                    <p class="text-muted small mb-2">Compares extracted resume skills with job requirements to calculate transparent match scores and rank applicants automatically.</p>
+                    <span class="badge bg-light text-muted border small">Planned &middot; Phase 4</span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-teal"><i class="bi bi-speedometer2"></i></div>
+                    <h3 class="h5 fw-bold mt-3 mb-2">Recruiter Dashboard</h3>
+                    <p class="text-muted small mb-2">Centralized workspace displaying open roles, pipeline funnels, AI-ranked applicants, matched/missing skills, and quick filters.</p>
+                    <span class="badge phase-chip small">Active &middot; Phase 1 UI</span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-emerald"><i class="bi bi-shield-lock"></i></div>
+                    <h3 class="h5 fw-bold mt-3 mb-2">Role-Based Authentication</h3>
+                    <p class="text-muted small mb-2">Separate secure portals for Recruiters and Candidates backed by ASP.NET Core Identity and SQL Server.</p>
+                    <span class="badge bg-light text-muted border small">Planned &middot; Phase 2</span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-amber"><i class="bi bi-card-checklist"></i></div>
+                    <h3 class="h5 fw-bold mt-3 mb-2">Screening Summaries</h3>
+                    <p class="text-muted small mb-2">Concise, human-readable summaries highlighting each candidate's strengths and skill gaps for faster hiring decisions.</p>
+                    <span class="badge bg-light text-muted border small">Planned &middot; Phase 4</span>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-slate"><i class="bi bi-database"></i></div>
+                    <h3 class="h5 fw-bold mt-3 mb-2">SQL Server &amp; EF Core</h3>
+                    <p class="text-muted small mb-2">Normalized relational schema for users, jobs, skills, resumes, applications, and screening results ready for Phase 2 migrations.</p>
+                    <span class="badge phase-chip small">Designed &middot; Phase 1</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Workflow Section -->
+<section class="py-5">
+    <div class="container py-3">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+            <span class="section-tag">Workflow</span>
+            <h2 class="section-title mt-2">From resume upload to shortlist in 4 steps</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">01</div>
+                    <h3 class="h6 fw-bold mt-3">Create Job Posting</h3>
+                    <p class="small text-muted mb-0">Recruiters define role descriptions, experience levels, and weighted required skills.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">02</div>
+                    <h3 class="h6 fw-bold mt-3">Upload &amp; Extract</h3>
+                    <p class="small text-muted mb-0">Candidates upload PDF/DOCX resumes and SmartATS extracts structured profile data.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">03</div>
+                    <h3 class="h6 fw-bold mt-3">AI Match &amp; Rank</h3>
+                    <p class="small text-muted mb-0">AI screening scores each applicant, surfaces matched vs. missing skills, and ranks candidates.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="step-card h-100">
+                    <div class="step-number">04</div>
+                    <h3 class="h6 fw-bold mt-3">Review &amp; Shortlist</h3>
+                    <p class="small text-muted mb-0">Recruiters inspect summaries on the dashboard and move top fits into interviews.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Development Phases Roadmap -->
+<section class="py-5 section-muted">
+    <div class="container py-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+            <div>
+                <span class="section-tag">Project Timeline</span>
+                <h2 class="section-title mt-2 mb-1">6-Phase Development Roadmap</h2>
+                <p class="text-muted mb-0">Aligned with the SmartATS project plan (24 December – 31 January).</p>
+            </div>
+            <a class="btn btn-outline-primary btn-sm align-self-start" asp-controller="Architecture" asp-action="Index" asp-fragment="roadmap">
+                View Detailed Deliverables <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var phase in Model)
+            {
+                var isCurrent = phase.Number == 1;
+                <div class="col-md-6 col-lg-4">
+                    <div class="roadmap-card h-100 @(isCurrent ? "roadmap-card-active" : "")">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="fw-bold small @(isCurrent ? "text-primary" : "text-muted")">PHASE @phase.Number</span>
+                            <span class="badge @(isCurrent ? "phase-chip" : "bg-light text-muted border")">@phase.Status</span>
+                        </div>
+                        <h3 class="h6 fw-bold mb-1">@phase.Title</h3>
+                        <div class="small text-muted mb-2"><i class="bi bi-calendar3 me-1"></i>@phase.Duration</div>
+                        <p class="small text-secondary mb-0">@phase.ExpectedOutcome</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack & CTA -->
+<section class="py-5">
+    <div class="container py-2">
+        <div class="cta-banner p-4 p-lg-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-white text-primary mb-3 px-3 py-2 rounded-pill fw-semibold">
+                        Built with ASP.NET Core MVC &amp; Bootstrap 5
+                    </span>
+                    <h2 class="h3 fw-bold text-white mb-2">Explore the Phase 1 Recruiter Workspace</h2>
+                    <p class="text-white-50 mb-0">
+                        Inspect the interactive recruiter dashboard, job postings preview, candidate directory, system architecture diagram, and SQL Server database schema draft.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                        <a class="btn btn-light fw-semibold px-4" asp-controller="Dashboard" asp-action="Index">
+                            Launch Dashboard
+                        </a>
+                        <a class="btn btn-outline-light px-4" asp-controller="Jobs" asp-action="Index">
+                            Browse Jobs
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

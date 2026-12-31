@@ -1,0 +1,203 @@
+@model ArchitectureViewModel
+@{
+    ViewData["Title"] = "System Architecture & Database Design";
+}
+
+<!-- Page Header -->
+<section class="page-hero py-5">
+    <div class="container">
+        <span class="section-tag">Phase 1 Documentation</span>
+        <h1 class="h2 fw-bold mt-2 mb-2">System Architecture, Requirements &amp; Database Design</h1>
+        <p class="text-muted mb-3" style="max-width: 720px;">
+            Technical blueprint prepared in Phase 1 to guide SQL Server setup (Phase 2), PDF/DOCX resume parsing (Phase 3), and AI-based candidate screening (Phase 4).
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="#objectives" class="btn btn-outline-secondary btn-sm">Requirements &amp; Objectives</a>
+            <a href="#system-architecture" class="btn btn-outline-secondary btn-sm">Layered Architecture</a>
+            <a href="#database-design" class="btn btn-outline-secondary btn-sm">Database Schema</a>
+            <a href="#roadmap" class="btn btn-outline-secondary btn-sm">Development Timeline</a>
+        </div>
+    </div>
+</section>
+
+<div class="container py-5">
+    <!-- Objectives & NFRs -->
+    <section id="objectives" class="mb-5 pb-3">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="surface-card h-100 p-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="feature-icon-sm icon-indigo"><i class="bi bi-bullseye"></i></span>
+                        <h2 class="h5 fw-bold mb-0">Project Objectives</h2>
+                    </div>
+                    <ul class="check-list mb-0">
+                        @foreach (var item in Model.ProjectObjectives)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="surface-card h-100 p-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="feature-icon-sm icon-teal"><i class="bi bi-shield-check"></i></span>
+                        <h2 class="h5 fw-bold mb-0">Non-Functional Requirements</h2>
+                    </div>
+                    <ul class="check-list mb-0">
+                        @foreach (var item in Model.NonFunctionalRequirements)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Architecture Diagram -->
+    <section id="system-architecture" class="mb-5 pb-3">
+        <div class="mb-4">
+            <span class="section-tag">Architecture</span>
+            <h2 class="h4 fw-bold mt-2 mb-1">Layered ASP.NET Core MVC Architecture</h2>
+            <p class="text-muted small mb-0">Clean separation of concerns keeps UI scaffolding decoupled from upcoming EF Core and AI services.</p>
+        </div>
+
+        <div class="surface-card p-4 p-lg-5">
+            <div class="arch-flow">
+                <div class="arch-layer">
+                    <div class="arch-layer-badge bg-primary-subtle text-primary">Layer 1 &middot; Presentation (Phase 1)</div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-4"><div class="arch-box"><strong>Razor Views</strong><span>Home, Dashboard, Jobs, Candidates, Architecture, Account</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>Bootstrap 5 + CSS3</strong><span>Responsive sidebar layout, KPI cards, score gauges, modals</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>Client JavaScript</strong><span>Live search/filtering, modal hydration, preview interactions</span></div></div>
+                    </div>
+                </div>
+
+                <div class="arch-arrow"><i class="bi bi-arrow-down-circle-fill"></i></div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-badge bg-info-subtle text-info-emphasis">Layer 2 &middot; Web / Controllers (Phase 1–2)</div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-4"><div class="arch-box"><strong>MVC Controllers</strong><span>Routing, model validation, anti-forgery, ViewModel mapping</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>ASP.NET Core Identity</strong><span>Cookie auth &amp; Recruiter/Candidate roles (Phase 2)</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>ViewModels &amp; DTOs</strong><span>Strongly typed view contracts decoupled from DB entities</span></div></div>
+                    </div>
+                </div>
+
+                <div class="arch-arrow"><i class="bi bi-arrow-down-circle-fill"></i></div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-badge bg-warning-subtle text-warning-emphasis">Layer 3 &middot; Application &amp; AI Services (Phase 3–4)</div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-4"><div class="arch-box"><strong>Resume Parser Service</strong><span>PDF (PdfPig) &amp; DOCX (OpenXML) text extraction (Phase 3)</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>Skill Matching Engine</strong><span>Weighted overlap, matched &amp; missing skill diffs (Phase 4)</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>AI Screening Service</strong><span>Semantic fit analysis &amp; concise recruiter summaries (Phase 4)</span></div></div>
+                    </div>
+                </div>
+
+                <div class="arch-arrow"><i class="bi bi-arrow-down-circle-fill"></i></div>
+
+                <div class="arch-layer">
+                    <div class="arch-layer-badge bg-success-subtle text-success">Layer 4 &middot; Data Access &amp; Storage (Phase 2)</div>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-4"><div class="arch-box"><strong>Entity Framework Core</strong><span>ApplicationDbContext, Migrations, LINQ repositories</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>SQL Server Database</strong><span>Users, Jobs, Skills, Resumes, Applications, ScreeningResults</span></div></div>
+                        <div class="col-md-4"><div class="arch-box"><strong>Resume File Storage</strong><span>Validated PDF/DOCX files stored with GUID filenames</span></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Schema -->
+    <section id="database-design" class="mb-5 pb-3">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+            <div>
+                <span class="section-tag">Database Design</span>
+                <h2 class="h4 fw-bold mt-2 mb-1">Planned Relational Schema (SQL Server)</h2>
+                <p class="text-muted small mb-0">Draft T-SQL script is included in <code>database/SmartATS_Schema_Draft.sql</code>.</p>
+            </div>
+            <span class="badge bg-light text-muted border px-3 py-2">Target: Phase 2–4 Migrations</span>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var table in Model.DatabaseTables)
+            {
+                <div class="col-lg-6">
+                    <div class="surface-card h-100 overflow-hidden">
+                        <div class="card-head d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-table text-primary"></i>
+                                    <h3 class="h6 fw-bold mb-0">@table.TableName</h3>
+                                </div>
+                                <p class="small text-muted mb-0 mt-1">@table.Description</p>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary flex-shrink-0">@table.TargetPhase</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0 schema-table">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4">Column</th>
+                                        <th>Type</th>
+                                        <th>Constraint</th>
+                                        <th class="pe-4">Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var col in table.Columns)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 fw-medium text-dark"><code>@col.Name</code></td>
+                                            <td class="text-muted small">@col.DataType</td>
+                                            <td><span class="badge bg-light text-secondary border fw-normal">@col.Constraint</span></td>
+                                            <td class="pe-4 small text-muted">@col.Notes</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- Full Development Timeline -->
+    <section id="roadmap">
+        <div class="mb-4">
+            <span class="section-tag">Schedule</span>
+            <h2 class="h4 fw-bold mt-2 mb-1">Project Development Phases &amp; Timeline</h2>
+            <p class="text-muted small mb-0">Complete breakdown from the SmartATS project development plan.</p>
+        </div>
+
+        <div class="row g-3">
+            @foreach (var phase in Model.Phases)
+            {
+                var isCurrent = phase.Number == 1;
+                <div class="col-lg-6">
+                    <div class="surface-card p-4 h-100 @(isCurrent ? "border-primary" : "")">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold small @(isCurrent ? "text-primary" : "text-muted")">
+                                PHASE @phase.Number &middot; @phase.Duration
+                            </span>
+                            <span class="badge @(isCurrent ? "phase-chip" : "bg-light text-muted border")">@phase.Status</span>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2">@phase.Title</h3>
+                        <ul class="small text-secondary mb-3 ps-3">
+                            @foreach (var d in phase.Deliverables)
+                            {
+                                <li class="mb-1">@d</li>
+                            }
+                        </ul>
+                        <div class="small bg-light rounded-2 p-2 px-3 border">
+                            <strong class="text-dark">Expected Outcome:</strong> <span class="text-muted">@phase.ExpectedOutcome</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+</div>

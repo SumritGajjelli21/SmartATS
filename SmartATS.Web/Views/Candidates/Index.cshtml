@@ -1,0 +1,99 @@
+@model CandidatesIndexViewModel
+@{
+    Layout = "_DashboardLayout";
+    ViewData["Title"] = "Candidates Directory";
+}
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h2 class="h4 fw-bold mb-1">Candidate Profiles</h2>
+        <p class="text-muted small mb-0">
+            <strong>@Model.Candidates.Count sample profiles</strong> &middot; @Model.HighMatchCount high match (85%+) &middot; Avg. score @Model.AverageMatchScore%
+        </p>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#upcomingPhaseModal" data-phase-title="Resume Upload & Parsing (Phase 3)" data-phase-desc="In Phase 3, candidates can upload PDF and DOCX resumes. SmartATS will validate file type/size, extract raw text, and parse education, experience, and technical skills into SQL Server.">
+        <i class="bi bi-cloud-arrow-up me-1"></i>Upload Resume (Phase 3)
+    </button>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-5">
+        <div class="input-group input-group-sm">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="search" id="candidateCardSearch" class="form-control border-start-0 shadow-none" placeholder="Search name, role, education, or skill..." aria-label="Search candidates" />
+        </div>
+    </div>
+    <div class="col-md-3">
+        <select id="candidateCardStatus" class="form-select form-select-sm shadow-none" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Interview">Interview</option>
+            <option value="In Review">In Review</option>
+            <option value="New">New</option>
+        </select>
+    </div>
+</div>
+
+<div class="row g-4" id="candidateCardsGrid">
+    @foreach (var c in Model.Candidates)
+    {
+        var scoreClass = c.MatchScore >= 85 ? "score-high" : (c.MatchScore >= 75 ? "score-mid" : "score-low");
+        var statusClass = c.Status switch
+        {
+            "Shortlisted" => "status-shortlisted",
+            "Interview" => "status-interview",
+            "In Review" => "status-review",
+            _ => "status-new"
+        };
+        var searchBlob = $"{c.FullName} {c.AppliedRole} {c.Education} {c.Location} {string.Join(" ", c.MatchedSkills)} {string.Join(" ", c.MissingSkills)}".ToLowerInvariant();
+        <div class="col-md-6 col-xl-4 candidate-card-col" data-search="@searchBlob" data-status="@c.Status">
+            <div class="surface-card h-100 d-flex flex-column">
+                <div class="p-4 flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="avatar-circle avatar-lg" style="background:@c.AvatarColor;">@c.Initials</span>
+                            <div>
+                                <h3 class="h6 fw-bold mb-0">@c.FullName</h3>
+                                <div class="small text-muted">@c.ExperienceYears yrs &middot; @c.Location</div>
+                            </div>
+                        </div>
+                        <div class="score-ring @scoreClass" style="--score:@c.MatchScore;" aria-label="@c.MatchScore percent match">
+                            <span>@c.MatchScore%</span>
+                        </div>
+                    </div>
+
+                    <div class="small fw-medium text-dark mb-1">@c.AppliedRole</div>
+                    <div class="small text-muted mb-3"><i class="bi bi-mortarboard me-1"></i>@c.Education</div>
+                    <p class="small text-secondary mb-3">@c.ScreeningSummary</p>
+
+                    <div class="tiny-label mb-1">Matched Skills</div>
+                    <div class="d-flex flex-wrap gap-1 mb-2">
+                        @foreach (var skill in c.MatchedSkills)
+                        {
+                            <span class="skill-chip skill-matched">@skill</span>
+                        }
+                    </div>
+                    @if (c.MissingSkills.Count > 0)
+                    {
+                        <div class="tiny-label mb-1">Missing Skills</div>
+                        <div class="d-flex flex-wrap gap-1">
+                            @foreach (var skill in c.MissingSkills)
+                            {
+                                <span class="skill-chip skill-missing">@skill</span>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="px-4 py-3 border-top bg-light-subtle d-flex justify-content-between align-items-center small">
+                    <span class="text-muted text-truncate me-2"><i class="bi bi-file-earmark-text me-1"></i>@c.ResumeFileName</span>
+                    <span class="badge status-badge @statusClass flex-shrink-0">@c.Status</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="candidateCardsEmpty" class="text-center py-5 d-none">
+    <i class="bi bi-people text-muted fs-2 d-block mb-2"></i>
+    <div class="text-muted">No sample candidates match your filter.</div>
+</div>

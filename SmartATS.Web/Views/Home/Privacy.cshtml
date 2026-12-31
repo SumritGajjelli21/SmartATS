@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Privacy & Data Policy";
+}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="surface-card p-4 p-md-5">
+                    <span class="section-tag">Policy</span>
+                    <h1 class="h2 fw-bold mt-2 mb-3">Privacy &amp; Sample Data Notice</h1>
+                    <p class="text-muted">
+                        <strong>SmartATS Phase 1</strong> is an initial UI and architecture prototype. All candidate profiles, job postings, and AI match scores displayed in this phase are fictional, in-memory sample records.
+                    </p>
+                    <hr class="my-4" />
+                    <h2 class="h5 fw-bold mb-2">Planned Data Protection (Phases 2–4)</h2>
+                    <ul class="text-muted mb-4">
+                        <li class="mb-2">Passwords hashed securely through ASP.NET Core Identity.</li>
+                        <li class="mb-2">Role-based access control separating Recruiter and Candidate views.</li>
+                        <li class="mb-2">Strict MIME type, file extension, and size validation for PDF/DOCX uploads.</li>
+                        <li>Parameterized Entity Framework Core queries against SQL Server.</li>
+                    </ul>
+                    <a class="btn btn-primary btn-sm" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-arrow-left me-1"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
